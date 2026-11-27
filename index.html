@@ -3,106 +3,243 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoFace Engine · Live results</title>
+<title>NoFace Engine · Build your own AI clipper</title>
 <link rel="icon" href="icon.png">
-<meta name="description" content="Live results from NoFace Engine's faceless clip accounts, updated daily."><style>
+<meta name="description" content="Build your own AI clipper with Claude Code. Faceless clips straight to your TikTok drafts, up to 50 a day. Live results from our own accounts.">
+<style>
   :root {
     color-scheme: dark;
-    --page: #0f0f0e;
-    --surface-1: #1a1a19;
-    --border: #2c2c2a;
-    --grid: #2c2c2a;
-    --text-primary: #f0efec;
-    --text-secondary: #c3c2b7;
-    --text-muted: #8f8e86;
-    --series-1: #3987e5;
-    --series-1-fill: rgba(57, 135, 229, .16);
-    --focus: #86b6ef;
+    --page: #0b0c10; --surface-1: #15161b; --surface-2: #1c1d24; --border: #2a2b33; --grid: #2a2b33;
+    --text-primary: #f2f1ee; --text-secondary: #c3c3c8; --text-muted: #8e8e96;
+    --series-1: #3987e5; --series-1-fill: rgba(57, 135, 229, .16); --accent: #6ea8ff; --focus: #86b6ef;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary);
-         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
-  .brand { font-weight: 800; letter-spacing: .02em; font-size: 15px; color: var(--text-secondary); }
-  h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.05; margin: 8px 0 10px; font-variant-numeric: tabular-nums; }
-  .lede { color: var(--text-secondary); margin: 0 0 24px; max-width: 640px; }
-  .lede a { color: var(--text-primary); }
-  .panel, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--page); color: var(--text-primary); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  main, .nav-in { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(11, 12, 16, .85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .nav-in { display: flex; align-items: center; gap: 20px; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .02em; font-size: 15px; color: var(--text-primary); text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .nav-in .links { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+  .nav-in .links a { color: var(--text-secondary); text-decoration: none; }
+  .nav-in .links a:hover { color: var(--text-primary); }
+  section { padding: 56px 0 8px; }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -.01em; }
+  h2 { font-size: clamp(24px, 3.5vw, 34px); margin: 0 0 8px; }
+  h3 { font-size: 15px; margin: 18px 0 2px; color: var(--text-secondary); font-weight: 600; }
+  .lede { color: var(--text-secondary); font-size: 18px; margin: 0 0 24px; max-width: 560px; }
+  .sub { color: var(--text-muted); font-size: 14px; margin: 0 0 14px; }
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding-top: 48px; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .phone { margin: 0 auto; } }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-2); }
+  .btn.primary { background: var(--series-1); border-color: var(--series-1); color: #fff; }
+  .btn:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .btn[aria-disabled="true"] { opacity: .6; cursor: default; }
+  .ticks { list-style: none; padding: 0; margin: 20px 0 0; color: var(--text-secondary); font-size: 15px; }
+  .ticks li { padding-left: 24px; position: relative; margin: 6px 0; }
+  .ticks li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 9px; height: 5px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+  .phone { width: 260px; aspect-ratio: 9 / 19; border-radius: 34px; border: 8px solid #26272e; background: #000; overflow: hidden; box-shadow: 0 30px 80px rgba(57, 135, 229, .18); }
+  .phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .panel, .card, .price { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; }
   .panel { padding: 18px; margin-bottom: 16px; }
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
   @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
   .kpi .label { color: var(--text-secondary); font-size: 14px; }
   .kpi .value { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
   @media (max-width: 480px) { .kpi .value { font-size: 24px; } }
-  h2 { font-size: 18px; margin: 0 0 4px; }
-  h3 { font-size: 15px; margin: 18px 0 2px; color: var(--text-secondary); font-weight: 600; }
-  .sub { color: var(--text-muted); font-size: 13px; margin: 0 0 10px; }
   .chart { position: relative; }
   .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
   .axis text { fill: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
   .gridline { stroke: var(--grid); stroke-width: 1; }
-  .tip { position: absolute; pointer-events: none; background: #262624; border: 1px solid var(--border);
-         border-radius: 8px; padding: 6px 10px; font-size: 13px; white-space: nowrap; transform: translate(-50%, -110%);
-         color: var(--text-primary); display: none; z-index: 2; }
-  .tip b { font-variant-numeric: tabular-nums; }
+  .tip { position: absolute; pointer-events: none; background: #262630; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 13px; white-space: nowrap; transform: translate(-50%, -110%); color: var(--text-primary); display: none; z-index: 2; }
   .strip { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; }
   .strip b { font-size: 20px; font-variant-numeric: tabular-nums; }
   .strip span { color: var(--text-secondary); font-size: 14px; }
-  details { margin-top: 16px; }
+  details { margin-top: 14px; }
   summary { cursor: pointer; color: var(--text-secondary); padding: 6px 0; }
-  summary:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 8px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 8px; }
   .card { padding: 16px; }
   .card a { color: var(--text-primary); font-weight: 700; text-decoration: none; }
-  .card a:hover, .card a:focus-visible { text-decoration: underline; }
   .days { color: var(--text-muted); font-size: 13px; margin-left: 6px; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 6px; }
   .stats div { font-size: 12px; color: var(--text-secondary); }
   .stats b { display: block; font-size: 18px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
-  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
-  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--border); }
-  th:first-child, td:first-child { text-align: left; }
-  th { color: var(--text-secondary); font-weight: 600; }
-  .fine { color: var(--text-muted); font-size: 13px; margin-top: 28px; max-width: 760px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: s; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .steps div { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 16px; counter-increment: s; }
+  .steps div::before { content: counter(s); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); color: var(--accent); font-weight: 800; margin-bottom: 8px; }
+  .steps b { display: block; margin-bottom: 4px; }
+  .steps p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+  .prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .price { padding: 20px; display: flex; flex-direction: column; }
+  .price.best { border-color: var(--series-1); box-shadow: 0 0 0 1px var(--series-1) inset; }
+  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; color: #fff; background: var(--series-1); padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+  .price h3 { color: var(--text-primary); font-size: 18px; margin: 0 0 4px; }
+  .amount { font-size: 36px; font-weight: 800; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .amount small { font-size: 14px; color: var(--text-muted); font-weight: 600; }
+  .price ul { padding-left: 18px; color: var(--text-secondary); font-size: 14px; margin: 10px 0 16px; flex: 1; }
+  .addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
+  .addons .price { padding: 16px; }
+  .addons .amount { font-size: 26px; }
+  .faq details { border-bottom: 1px solid var(--border); margin: 0; padding: 8px 0; }
+  .faq summary { color: var(--text-primary); font-weight: 600; }
+  .faq p { color: var(--text-secondary); margin: 6px 0 10px; }
+  .fine { color: var(--text-muted); font-size: 13px; max-width: 760px; }
+  footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 20px 0 40px; color: var(--text-muted); font-size: 14px; }
 </style>
 </head>
 <body>
-<main>
-  <div class="brand">NOFACE ENGINE</div>
-  <h1 id="headline">–</h1>
-  <p class="lede" id="lede"></p>
+<nav><div class="nav-in">
+  <a class="brand" href="#top"><img src="icon.png" alt="">NOFACE ENGINE</a>
+  <div class="links"><a href="#results">Results</a><a href="#how">How it works</a><a href="#courses">Courses</a><a href="#faq">FAQ</a></div>
+</div></nav>
 
-  <section class="panel" aria-labelledby="hero-h">
-    <h2 id="hero-h" class="sr" style="position:absolute;left:-9999px">Our best account</h2>
-    <div class="kpis">
-      <div class="kpi"><div class="label">Views</div><div class="value" id="k-views">–</div></div>
-      <div class="kpi"><div class="label">Followers</div><div class="value" id="k-follow">–</div></div>
-      <div class="kpi"><div class="label">Est. earnings once monetised</div><div class="value" id="k-rev">–</div></div>
-      <div class="kpi"><div class="label">Days posting</div><div class="value" id="k-days">–</div></div>
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>Clips land in your TikTok drafts while you sleep</h1>
+      <p class="lede">Build your own AI clipper with Claude Code. It finds the best moments in long videos, cuts and captions them, and sends them straight to your drafts. You add a sound and press Post.</p>
+      <div class="btns"><a class="btn primary" href="#courses">See the courses</a><a class="btn" href="#results">Live results</a></div>
+      <ul class="ticks">
+        <li>Up to 50 clips a day sent to your drafts, and unlimited clips saved to post yourself</li>
+        <li>No face, no voice, no editing</li>
+        <li>One payment. No monthly fee, no minute limits</li>
+      </ul>
     </div>
-    <h3>Total views so far</h3>
-    <p class="sub">Hover for each day.</p>
-    <div class="chart" id="hero-line"></div>
-    <h3>Views each day</h3>
-    <div class="chart" id="hero-bars"></div>
+    <div class="phone" aria-hidden="true"><video src="demo.mp4" autoplay muted loop playsinline></video></div>
   </section>
 
-  <section class="panel" aria-labelledby="all-h">
-    <h2 id="all-h">All our accounts together</h2>
-    <p class="sub" id="all-sub"></p>
-    <div class="strip" id="all-strip"></div>
-    <details>
-      <summary>See every account</summary>
-      <p class="sub">Views per day since each account's first post. Each chart has its own scale; the peak is labelled.</p>
-      <div class="cards" id="cards"></div>
-      <div style="overflow-x:auto"><table id="table"><thead><tr><th>Account</th><th>Days posting</th><th>Views</th><th>Followers</th><th>Est. earnings</th></tr></thead><tbody></tbody></table></div>
-    </details>
+  <section id="results" aria-labelledby="res-h">
+    <h2 id="res-h">Live results from our own accounts</h2>
+    <p class="sub" id="lede"></p>
+    <div class="panel">
+      <div class="kpis">
+        <div class="kpi"><div class="label">Views</div><div class="value" id="k-views">–</div></div>
+        <div class="kpi"><div class="label">Followers</div><div class="value" id="k-follow">–</div></div>
+        <div class="kpi"><div class="label">Est. earnings once monetised</div><div class="value" id="k-rev">–</div></div>
+        <div class="kpi"><div class="label">Days posting</div><div class="value" id="k-days">–</div></div>
+      </div>
+      <h3>Total views so far</h3>
+      <div class="chart" id="hero-line"></div>
+      <h3>Views each day</h3>
+      <div class="chart" id="hero-bars"></div>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:18px">All our accounts together</h2>
+      <p class="sub" id="all-sub"></p>
+      <div class="strip" id="all-strip"></div>
+      <details>
+        <summary>See every account</summary>
+        <div class="cards" id="cards"></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p class="sub">Your clipper runs on your own computer, once a day.</p>
+    <div class="steps">
+      <div><b>Finds new videos</b><p>On the YouTube channels you pick for each account.</p></div>
+      <div><b>Picks the moments</b><p>Claude reads the transcript and picks 61 to 90 second moments with a hook and a payoff.</p></div>
+      <div><b>Cuts and captions</b><p>Vertical, captions word by word, a hook on screen for the first seconds.</p></div>
+      <div><b>Sends to your drafts</b><p>Up to 5 per account a day. It learns from which ones get views.</p></div>
+    </div>
+  </section>
+
+  <section id="courses" aria-labelledby="c-h">
+    <h2 id="c-h">Courses</h2>
+    <p class="sub">Buy once, keep it. Payments go through Whop.</p>
+    <div class="prices">
+      <div class="price">
+        <h3>Manual Clipping</h3>
+        <div class="amount">£9</div>
+        <ul>
+          <li>Set up faceless clip accounts</li>
+          <li>How clipping pays: Creator Rewards and campaigns</li>
+          <li>Picking a niche, finding moments, editing in CapCut</li>
+          <li>Reading your stats and scaling up</li>
+        </ul>
+        <a class="btn buy" data-product="a" aria-disabled="true">Coming soon</a>
+      </div>
+      <div class="price best">
+        <span class="tag">Most popular</span>
+        <h3>Build Your Own AI Clipper</h3>
+        <div class="amount">£39 <small>one-off</small></div>
+        <ul>
+          <li>The Claude Code skill that builds your clipper with you</li>
+          <li>Clips straight to your TikTok drafts</li>
+          <li>Learns from your own views</li>
+          <li>Prompt pack, setup walkthrough, daily routine</li>
+        </ul>
+        <a class="btn primary buy" data-product="b" aria-disabled="true">Coming soon</a>
+      </div>
+      <div class="price">
+        <h3>Both courses</h3>
+        <div class="amount">£45</div>
+        <ul>
+          <li>Manual Clipping + AI Clipper</li>
+          <li>Learn what a good clip is, then automate it</li>
+        </ul>
+        <a class="btn buy" data-product="ab" aria-disabled="true">Coming soon</a>
+      </div>
+      <div class="price">
+        <h3>Everything</h3>
+        <div class="amount">£69</div>
+        <ul>
+          <li>Both courses</li>
+          <li>All three add-ons below</li>
+        </ul>
+        <a class="btn buy" data-product="all" aria-disabled="true">Coming soon</a>
+      </div>
+    </div>
+    <h3 style="margin-top:28px">Add-ons</h3>
+    <div class="addons">
+      <div class="price">
+        <h3>Brain</h3><div class="amount">£25</div>
+        <ul><li>Your clipper learns what wins on the biggest pages in your niche: topics, opening lines, length, posting hours</li></ul>
+        <a class="btn buy" data-product="brain" aria-disabled="true">Coming soon</a>
+      </div>
+      <div class="price">
+        <h3>Stitch Edits</h3><div class="amount">£9</div>
+        <ul><li>One sound over many shots, cut on the beat, with captions. Speech-over-footage pages</li></ul>
+        <a class="btn buy" data-product="stitch" aria-disabled="true">Coming soon</a>
+      </div>
+      <div class="price">
+        <h3>Generated Videos</h3><div class="amount">£9</div>
+        <ul><li>Satisfying physics videos made from nothing, with sound. No footage, no copyright worries</li></ul>
+        <a class="btn buy" data-product="sims" aria-disabled="true">Coming soon</a>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:16px">The AI clipper needs a paid Claude plan (Pro or higher), a free Groq key, a free TikTok developer app, Windows or Mac, and about 100 GB of free disk space. The course walks you through every signup.</p>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <details><summary>Do I need to know how to code?</summary><p>No. Claude Code does the setup with you step by step. You paste in your keys, log in to TikTok, and answer questions about your niche.</p></details>
+    <details><summary>Does it post for me?</summary><p>No, and that's on purpose. It sends clips to your TikTok drafts. You add a sound, paste the caption and press Post.</p></details>
+    <details><summary>Is the 50 a day real?</summary><p>TikTok lets an app send 5 drafts per account per day, and a developer sandbox holds 10 accounts: 50 a day. Every clip is also saved on your computer, so you can post extra ones by hand.</p></details>
+    <details><summary>How much will I earn?</summary><p>Nobody can promise that, and you should be wary of anyone who does. The results above show our own views and what they'd earn once monetised. Most clips get modest views and a few take off; the method is to post good clips every day.</p></details>
+    <details><summary>Do I have to show my face or use my voice?</summary><p>No. Everything here is faceless: clips, stitch edits and generated videos.</p></details>
+    <details><summary>Can I clip anyone?</summary><p>Only people you're allowed to clip: creators who run clipping campaigns or are happy with clip pages. The course covers how to check.</p></details>
+    <details><summary>Mac or Windows?</summary><p>Both. Any normal computer that can stay on while it works; no graphics card needed.</p></details>
   </section>
 
   <p class="fine" id="fine"></p>
 </main>
+<footer><div class="nav-in" style="height:auto;display:block">NoFace Engine · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div></footer>
+
 <script src="stats.js"></script>
 <script>
+// Whop links go here once the products exist; buttons stay "Coming soon" until then.
+const BUY = { a: "", b: "", ab: "", all: "", brain: "", stitch: "", sims: "" };
+for (const el of document.querySelectorAll(".buy")) {
+  const url = BUY[el.dataset.product];
+  if (url) { el.href = url; el.textContent = "Buy now"; el.removeAttribute("aria-disabled"); }
+}
+
 (() => {
   const S = window.STATS, NS = "http://www.w3.org/2000/svg";
   const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : n >= 1e4 ? Math.round(n / 1e3) + "K" : n.toLocaleString("en-GB");
@@ -113,27 +250,21 @@
   const revOf = a => a.est_revenue_gbp.reduce((t, p) => t + p[1], 0);
   const today = new Date(S.updated);
   const daysPosting = a => a.first_post ? Math.max(1, Math.round((today - day(a.first_post)) / 864e5) + 1) : a.daily_views.length;
-  const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-  const niceMax = v => { if (v <= 0) return 1; const p = 10 ** Math.floor(Math.log10(v)), m = v / p;
-    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+  const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const niceMax = v => { if (v <= 0) return 1; const p = 10 ** Math.floor(Math.log10(v)), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
   const tooltip = box => { const t = document.createElement("div"); t.className = "tip"; box.appendChild(t); return t; };
-  const tipAt = (tip, svg, W, H, x, y, html) => { const r = svg.getBoundingClientRect();
-    tip.innerHTML = html; tip.style.left = (x * r.width / W) + "px"; tip.style.top = (y * r.height / H) + "px"; tip.style.display = "block"; };
+  const tipAt = (tip, svg, W, H, x, y, html) => { const r = svg.getBoundingClientRect(); tip.innerHTML = html; tip.style.left = (x * r.width / W) + "px"; tip.style.top = (y * r.height / H) + "px"; tip.style.display = "block"; };
 
   function lineChart(box, pts, label) {
-    box.textContent = "";  // redrawn on resize
+    box.textContent = "";
     const W = Math.max(300, box.clientWidth || 1000), H = W < 600 ? 200 : 260, L = 48, R = 12, T = 12, B = 28;
     const max = niceMax(Math.max(...pts.map(p => p[1])));
     const x = i => L + (pts.length < 2 ? 0 : i * (W - L - R) / (pts.length - 1)), y = v => T + (H - T - B) * (1 - v / max);
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${label}, reaching ${fmt(last(pts))}` }, box);
     const ax = el("g", { class: "axis" }, svg);
-    for (let k = 0; k <= 4; k++) { const v = max * k / 4;
-      el("line", { class: "gridline", x1: L, x2: W - R, y1: y(v), y2: y(v) }, ax);
-      el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, ax).textContent = fmt(v); }
+    for (let k = 0; k <= 4; k++) { const v = max * k / 4; el("line", { class: "gridline", x1: L, x2: W - R, y1: y(v), y2: y(v) }, ax); el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, ax).textContent = fmt(v); }
     const step = Math.max(1, Math.ceil(pts.length / (W < 600 ? 3 : 6))), lastI = pts.length - 1;
-    pts.forEach((p, i) => { if ((i % step === 0 && lastI - i >= step / 2) || i === lastI)
-      el("text", { x: x(i), y: H - 6, "text-anchor": "middle" }, ax).textContent = dlabel(p[0]); });
+    pts.forEach((p, i) => { if ((i % step === 0 && lastI - i >= step / 2) || i === lastI) el("text", { x: x(i), y: H - 6, "text-anchor": "middle" }, ax).textContent = dlabel(p[0]); });
     const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p[1])}`).join("");
     el("path", { d: `${d}L${x(lastI)},${y(0)}L${x(0)},${y(0)}Z`, fill: "var(--series-1-fill)" }, svg);
     el("path", { d, fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
@@ -166,20 +297,14 @@
     });
     const pi = pts.findIndex(p => p[1] === peak);
     if (pi >= 0) { const px = Math.min(W - 4, Math.max(4, pi * (bw + gap) + bw / 2));
-      el("text", { x: px, y: 11, "text-anchor": px > W * .8 ? "end" : px < W * .2 ? "start" : "middle", fill: "var(--text-secondary)", "font-size": 11 }, svg)
-        .textContent = "peak " + fmt(peak); }
+      el("text", { x: px, y: 11, "text-anchor": px > W * .8 ? "end" : px < W * .2 ? "start" : "middle", fill: "var(--text-secondary)", "font-size": 11 }, svg).textContent = "peak " + fmt(peak); }
   }
 
   const accs = S.accounts.slice().sort((a, b) => last(b.total_views) - last(a.total_views));
   const hero = accs.find(a => a.handle === S.featured) || accs[0];
   const tiktok = h => "https://www.tiktok.com/@" + encodeURIComponent(h);
-
-  // hero: the best account
   const hd = daysPosting(hero);
-  document.getElementById("headline").textContent = `${fmt(last(hero.total_views))} views in ${hd} days`;
-  document.getElementById("lede").innerHTML =
-    `From <a href="${tiktok(hero.handle)}" target="_blank" rel="noopener">@${hero.handle}</a>, our best faceless clip account, ` +
-    `run by our clipper from its first post. Updated every day.`;
+  document.getElementById("lede").innerHTML = `Our best account, <a href="${tiktok(hero.handle)}" target="_blank" rel="noopener">@${hero.handle}</a>: <b>${fmt(last(hero.total_views))} views in its first ${hd} days</b>, run by our own clipper. Updated every day.`;
   document.getElementById("k-views").textContent = fmt(last(hero.total_views));
   document.getElementById("k-follow").textContent = fmt(last(hero.followers));
   document.getElementById("k-rev").textContent = gbp(revOf(hero));
@@ -193,20 +318,16 @@
   drawHero();
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawHero, 150); });
 
-  // all accounts together
   const sum = f => accs.reduce((t, a) => t + f(a), 0), ds = accs.map(daysPosting);
-  document.getElementById("all-sub").textContent =
-    `${accs.length} faceless accounts, posting between ${Math.min(...ds)} and ${Math.max(...ds)} days.`;
+  document.getElementById("all-sub").textContent = `${accs.length} faceless accounts, posting between ${Math.min(...ds)} and ${Math.max(...ds)} days.`;
   document.getElementById("all-strip").innerHTML =
     `<div><b>${fmt(sum(a => last(a.total_views)))}</b> <span>views</span></div>` +
     `<div><b>${fmt(sum(a => last(a.followers)))}</b> <span>followers</span></div>` +
     `<div><b>${gbp(sum(revOf))}</b> <span>est. earnings once monetised</span></div>`;
-
-  const cards = document.getElementById("cards"), tbody = document.querySelector("#table tbody");
+  const cards = document.getElementById("cards");
   for (const a of accs) {
     const card = document.createElement("article"); card.className = "card";
-    const link = document.createElement("a"); link.href = tiktok(a.handle); link.target = "_blank"; link.rel = "noopener";
-    link.textContent = "@" + a.handle; card.appendChild(link);
+    const link = document.createElement("a"); link.href = tiktok(a.handle); link.target = "_blank"; link.rel = "noopener"; link.textContent = "@" + a.handle; card.appendChild(link);
     const dd = document.createElement("span"); dd.className = "days"; dd.textContent = `${daysPosting(a)} days posting`; card.appendChild(dd);
     const st = document.createElement("div"); st.className = "stats";
     st.innerHTML = `<div><b>${fmt(last(a.total_views))}</b>views</div><div><b>${fmt(last(a.followers))}</b>followers</div><div><b>${gbp(revOf(a))}</b>est. earnings</div>`;
@@ -214,17 +335,9 @@
     const box = document.createElement("div"); box.className = "chart"; card.appendChild(box);
     cards.appendChild(card);
     barChart(box, a.daily_views, "@" + a.handle);
-    const tr = document.createElement("tr");
-    for (const v of ["@" + a.handle, daysPosting(a), last(a.total_views).toLocaleString("en-GB"), last(a.followers).toLocaleString("en-GB"), gbp(revOf(a))]) {
-      const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }
-    tbody.appendChild(tr);
   }
-
   document.getElementById("fine").textContent =
-    "Estimated earnings are not money we have been paid. They are each account's views on videos over 1 minute, " +
-    "multiplied by an estimated TikTok Creator Rewards rate for its niche (about £0.50–0.80 per 1,000 views). " +
-    "Creator Rewards needs 10,000 followers before it pays, so these show what the same views would earn once an " +
-    "account is monetised. Results vary and nothing here is a promise of income. Last updated " +
+    "Estimated earnings are not money we have been paid. They are each account's views on videos over 1 minute, multiplied by an estimated TikTok Creator Rewards rate for its niche (about £0.50 to £0.80 per 1,000 views). Creator Rewards needs an account to meet TikTok's thresholds before it pays, so these show what the same views would earn once an account is monetised. Results vary and nothing here is a promise of income. Last updated " +
     today.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + ".";
 })();
 </script>
