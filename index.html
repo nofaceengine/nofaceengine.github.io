@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoFace Engine · Live results</title>
+<link rel="icon" href="icon.png">
+<meta name="description" content="Live results from NoFace Engine's faceless clip accounts, updated daily."><style>
+  :root {
+    color-scheme: dark;
+    --page: #0f0f0e;
+    --surface-1: #1a1a19;
+    --border: #2c2c2a;
+    --grid: #2c2c2a;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8f8e86;
+    --series-1: #3987e5;
+    --series-1-fill: rgba(57, 135, 229, .16);
+    --focus: #86b6ef;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text-primary);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+  .brand { font-weight: 800; letter-spacing: .02em; font-size: 15px; color: var(--text-secondary); }
+  h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.05; margin: 8px 0 10px; font-variant-numeric: tabular-nums; }
+  .lede { color: var(--text-secondary); margin: 0 0 24px; max-width: 640px; }
+  .lede a { color: var(--text-primary); }
+  .panel, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; }
+  .panel { padding: 18px; margin-bottom: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi .label { color: var(--text-secondary); font-size: 14px; }
+  .kpi .value { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  @media (max-width: 480px) { .kpi .value { font-size: 24px; } }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  h3 { font-size: 15px; margin: 18px 0 2px; color: var(--text-secondary); font-weight: 600; }
+  .sub { color: var(--text-muted); font-size: 13px; margin: 0 0 10px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .axis text { fill: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .tip { position: absolute; pointer-events: none; background: #262624; border: 1px solid var(--border);
+         border-radius: 8px; padding: 6px 10px; font-size: 13px; white-space: nowrap; transform: translate(-50%, -110%);
+         color: var(--text-primary); display: none; z-index: 2; }
+  .tip b { font-variant-numeric: tabular-nums; }
+  .strip { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; }
+  .strip b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .strip span { color: var(--text-secondary); font-size: 14px; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; color: var(--text-secondary); padding: 6px 0; }
+  summary:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 8px; }
+  .card { padding: 16px; }
+  .card a { color: var(--text-primary); font-weight: 700; text-decoration: none; }
+  .card a:hover, .card a:focus-visible { text-decoration: underline; }
+  .days { color: var(--text-muted); font-size: 13px; margin-left: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 6px; }
+  .stats div { font-size: 12px; color: var(--text-secondary); }
+  .stats b { display: block; font-size: 18px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  .fine { color: var(--text-muted); font-size: 13px; margin-top: 28px; max-width: 760px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">NOFACE ENGINE</div>
+  <h1 id="headline">–</h1>
+  <p class="lede" id="lede"></p>
+
+  <section class="panel" aria-labelledby="hero-h">
+    <h2 id="hero-h" class="sr" style="position:absolute;left:-9999px">Our best account</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="label">Views</div><div class="value" id="k-views">–</div></div>
+      <div class="kpi"><div class="label">Followers</div><div class="value" id="k-follow">–</div></div>
+      <div class="kpi"><div class="label">Est. earnings once monetised</div><div class="value" id="k-rev">–</div></div>
+      <div class="kpi"><div class="label">Days posting</div><div class="value" id="k-days">–</div></div>
+    </div>
+    <h3>Total views so far</h3>
+    <p class="sub">Hover for each day.</p>
+    <div class="chart" id="hero-line"></div>
+    <h3>Views each day</h3>
+    <div class="chart" id="hero-bars"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="all-h">
+    <h2 id="all-h">All our accounts together</h2>
+    <p class="sub" id="all-sub"></p>
+    <div class="strip" id="all-strip"></div>
+    <details>
+      <summary>See every account</summary>
+      <p class="sub">Views per day since each account's first post. Each chart has its own scale; the peak is labelled.</p>
+      <div class="cards" id="cards"></div>
+      <div style="overflow-x:auto"><table id="table"><thead><tr><th>Account</th><th>Days posting</th><th>Views</th><th>Followers</th><th>Est. earnings</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </section>
+
+  <p class="fine" id="fine"></p>
+</main>
+<script src="stats.js"></script>
+<script>
+(() => {
+  const S = window.STATS, NS = "http://www.w3.org/2000/svg";
+  const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : n >= 1e4 ? Math.round(n / 1e3) + "K" : n.toLocaleString("en-GB");
+  const gbp = n => "£" + Math.round(n).toLocaleString("en-GB");
+  const day = iso => new Date(iso + "T12:00:00");
+  const dlabel = iso => day(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const last = pts => pts.length ? pts[pts.length - 1][1] : 0;
+  const revOf = a => a.est_revenue_gbp.reduce((t, p) => t + p[1], 0);
+  const today = new Date(S.updated);
+  const daysPosting = a => a.first_post ? Math.max(1, Math.round((today - day(a.first_post)) / 864e5) + 1) : a.daily_views.length;
+  const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const niceMax = v => { if (v <= 0) return 1; const p = 10 ** Math.floor(Math.log10(v)), m = v / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+  const tooltip = box => { const t = document.createElement("div"); t.className = "tip"; box.appendChild(t); return t; };
+  const tipAt = (tip, svg, W, H, x, y, html) => { const r = svg.getBoundingClientRect();
+    tip.innerHTML = html; tip.style.left = (x * r.width / W) + "px"; tip.style.top = (y * r.height / H) + "px"; tip.style.display = "block"; };
+
+  function lineChart(box, pts, label) {
+    box.textContent = "";  // redrawn on resize
+    const W = Math.max(300, box.clientWidth || 1000), H = W < 600 ? 200 : 260, L = 48, R = 12, T = 12, B = 28;
+    const max = niceMax(Math.max(...pts.map(p => p[1])));
+    const x = i => L + (pts.length < 2 ? 0 : i * (W - L - R) / (pts.length - 1)), y = v => T + (H - T - B) * (1 - v / max);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${label}, reaching ${fmt(last(pts))}` }, box);
+    const ax = el("g", { class: "axis" }, svg);
+    for (let k = 0; k <= 4; k++) { const v = max * k / 4;
+      el("line", { class: "gridline", x1: L, x2: W - R, y1: y(v), y2: y(v) }, ax);
+      el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, ax).textContent = fmt(v); }
+    const step = Math.max(1, Math.ceil(pts.length / (W < 600 ? 3 : 6))), lastI = pts.length - 1;
+    pts.forEach((p, i) => { if ((i % step === 0 && lastI - i >= step / 2) || i === lastI)
+      el("text", { x: x(i), y: H - 6, "text-anchor": "middle" }, ax).textContent = dlabel(p[0]); });
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p[1])}`).join("");
+    el("path", { d: `${d}L${x(lastI)},${y(0)}L${x(0)},${y(0)}Z`, fill: "var(--series-1-fill)" }, svg);
+    el("path", { d, fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    el("circle", { cx: x(lastI), cy: y(pts[lastI][1]), r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+    const cross = el("line", { y1: T, y2: H - B, stroke: "var(--text-muted)", "stroke-width": 1, visibility: "hidden" }, svg);
+    const dot = el("circle", { r: 5, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" }, svg);
+    const hit = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" }, svg);
+    const tip = tooltip(box);
+    hit.addEventListener("pointermove", ev => { const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+      const i = Math.max(0, Math.min(lastI, Math.round((sx - L) / ((W - L - R) / Math.max(1, lastI)))));
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(pts[i][1])); dot.setAttribute("visibility", "visible");
+      tipAt(tip, svg, W, H, x(i), y(pts[i][1]), `${dlabel(pts[i][0])} · <b>${pts[i][1].toLocaleString("en-GB")}</b> views`); });
+    hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+  }
+
+  function barChart(box, pts, label, opts = {}) {
+    box.textContent = "";
+    const W = opts.W || 300, H = opts.H || 90, T = 16, B = 4, gap = 2, n = Math.max(pts.length, 1);
+    const peak = Math.max(1, ...pts.map(p => p[1])), bw = Math.max(1, (W - gap * (n - 1)) / n);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${label}: views per day, peak ${fmt(peak)}` }, box);
+    el("line", { class: "gridline", x1: 0, x2: W, y1: H - B, y2: H - B }, svg);
+    const tip = tooltip(box);
+    pts.forEach((p, i) => {
+      const h = Math.max(1, (H - T - B) * p[1] / peak), x0 = i * (bw + gap), y0 = H - B - h, r = Math.min(4, bw / 2, h);
+      el("path", { fill: "var(--series-1)", d: `M${x0},${H - B}V${y0 + r}Q${x0},${y0} ${x0 + r},${y0}H${x0 + bw - r}Q${x0 + bw},${y0} ${x0 + bw},${y0 + r}V${H - B}Z` }, svg);
+      const hit = el("rect", { x: x0 - gap / 2, y: 0, width: bw + gap, height: H, fill: "transparent" }, svg);
+      hit.addEventListener("pointerenter", () => tipAt(tip, svg, W, H, x0 + bw / 2, y0, `${dlabel(p[0])} · <b>${p[1].toLocaleString("en-GB")}</b> views`));
+      hit.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+    });
+    const pi = pts.findIndex(p => p[1] === peak);
+    if (pi >= 0) { const px = Math.min(W - 4, Math.max(4, pi * (bw + gap) + bw / 2));
+      el("text", { x: px, y: 11, "text-anchor": px > W * .8 ? "end" : px < W * .2 ? "start" : "middle", fill: "var(--text-secondary)", "font-size": 11 }, svg)
+        .textContent = "peak " + fmt(peak); }
+  }
+
+  const accs = S.accounts.slice().sort((a, b) => last(b.total_views) - last(a.total_views));
+  const hero = accs.find(a => a.handle === S.featured) || accs[0];
+  const tiktok = h => "https://www.tiktok.com/@" + encodeURIComponent(h);
+
+  // hero: the best account
+  const hd = daysPosting(hero);
+  document.getElementById("headline").textContent = `${fmt(last(hero.total_views))} views in ${hd} days`;
+  document.getElementById("lede").innerHTML =
+    `From <a href="${tiktok(hero.handle)}" target="_blank" rel="noopener">@${hero.handle}</a>, our best faceless clip account, ` +
+    `run by our clipper from its first post. Updated every day.`;
+  document.getElementById("k-views").textContent = fmt(last(hero.total_views));
+  document.getElementById("k-follow").textContent = fmt(last(hero.followers));
+  document.getElementById("k-rev").textContent = gbp(revOf(hero));
+  document.getElementById("k-days").textContent = hd;
+  const heroLine = document.getElementById("hero-line"), heroBars = document.getElementById("hero-bars");
+  const drawHero = () => {
+    lineChart(heroLine, hero.total_views, `@${hero.handle} total views`);
+    const w = Math.max(300, heroBars.clientWidth || 1000);
+    barChart(heroBars, hero.daily_views, `@${hero.handle}`, { W: w, H: w < 600 ? 110 : 140 });
+  };
+  drawHero();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawHero, 150); });
+
+  // all accounts together
+  const sum = f => accs.reduce((t, a) => t + f(a), 0), ds = accs.map(daysPosting);
+  document.getElementById("all-sub").textContent =
+    `${accs.length} faceless accounts, posting between ${Math.min(...ds)} and ${Math.max(...ds)} days.`;
+  document.getElementById("all-strip").innerHTML =
+    `<div><b>${fmt(sum(a => last(a.total_views)))}</b> <span>views</span></div>` +
+    `<div><b>${fmt(sum(a => last(a.followers)))}</b> <span>followers</span></div>` +
+    `<div><b>${gbp(sum(revOf))}</b> <span>est. earnings once monetised</span></div>`;
+
+  const cards = document.getElementById("cards"), tbody = document.querySelector("#table tbody");
+  for (const a of accs) {
+    const card = document.createElement("article"); card.className = "card";
+    const link = document.createElement("a"); link.href = tiktok(a.handle); link.target = "_blank"; link.rel = "noopener";
+    link.textContent = "@" + a.handle; card.appendChild(link);
+    const dd = document.createElement("span"); dd.className = "days"; dd.textContent = `${daysPosting(a)} days posting`; card.appendChild(dd);
+    const st = document.createElement("div"); st.className = "stats";
+    st.innerHTML = `<div><b>${fmt(last(a.total_views))}</b>views</div><div><b>${fmt(last(a.followers))}</b>followers</div><div><b>${gbp(revOf(a))}</b>est. earnings</div>`;
+    card.appendChild(st);
+    const box = document.createElement("div"); box.className = "chart"; card.appendChild(box);
+    cards.appendChild(card);
+    barChart(box, a.daily_views, "@" + a.handle);
+    const tr = document.createElement("tr");
+    for (const v of ["@" + a.handle, daysPosting(a), last(a.total_views).toLocaleString("en-GB"), last(a.followers).toLocaleString("en-GB"), gbp(revOf(a))]) {
+      const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }
+    tbody.appendChild(tr);
+  }
+
+  document.getElementById("fine").textContent =
+    "Estimated earnings are not money we have been paid. They are each account's views on videos over 1 minute, " +
+    "multiplied by an estimated TikTok Creator Rewards rate for its niche (about £0.50–0.80 per 1,000 views). " +
+    "Creator Rewards needs 10,000 followers before it pays, so these show what the same views would earn once an " +
+    "account is monetised. Results vary and nothing here is a promise of income. Last updated " +
+    today.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + ".";
+})();
+</script>
+</body>
+</html>
