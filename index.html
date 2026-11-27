@@ -167,7 +167,7 @@
       <div class="price best">
         <span class="tag">Most popular</span>
         <h3>Build Your Own AI Clipper</h3>
-        <div class="amount">£39 <small>one-off</small></div>
+        <div class="amount">£24 <small>one-off</small></div>
         <ul>
           <li>The Claude Code skill that builds your clipper with you</li>
           <li>Clips straight to your TikTok drafts</li>
@@ -178,7 +178,7 @@
       </div>
       <div class="price">
         <h3>Both courses</h3>
-        <div class="amount">£45</div>
+        <div class="amount">£29</div>
         <ul>
           <li>Manual Clipping + AI Clipper</li>
           <li>Learn what a good clip is, then automate it</li>
@@ -187,7 +187,7 @@
       </div>
       <div class="price">
         <h3>Everything</h3>
-        <div class="amount">£69</div>
+        <div class="amount">£39</div>
         <ul>
           <li>Both courses</li>
           <li>All three add-ons below</li>
@@ -198,19 +198,19 @@
     <h3 style="margin-top:28px">Add-ons</h3>
     <div class="addons">
       <div class="price">
-        <h3>Brain</h3><div class="amount">£25</div>
+        <h3>Niche Scout</h3><div class="amount">£7</div>
         <ul><li>Your clipper learns what wins on the biggest pages in your niche: topics, opening lines, length, posting hours</li></ul>
-        <a class="btn buy" data-product="brain" aria-disabled="true">Coming soon</a>
+        <a class="btn buy" data-product="scout" aria-disabled="true">Coming soon</a>
       </div>
       <div class="price">
-        <h3>Stitch Edits</h3><div class="amount">£9</div>
+        <h3>Stitch Edits</h3><div class="amount">£7</div>
         <ul><li>One sound over many shots, cut on the beat, with captions. Speech-over-footage pages</li></ul>
         <a class="btn buy" data-product="stitch" aria-disabled="true">Coming soon</a>
       </div>
       <div class="price">
-        <h3>Generated Videos</h3><div class="amount">£9</div>
+        <h3>Rendered Videos</h3><div class="amount">£7</div>
         <ul><li>Satisfying physics videos made from nothing, with sound. No footage, no copyright worries</li></ul>
-        <a class="btn buy" data-product="sims" aria-disabled="true">Coming soon</a>
+        <a class="btn buy" data-product="renders" aria-disabled="true">Coming soon</a>
       </div>
     </div>
     <p class="sub" style="margin-top:16px">The AI clipper needs a paid Claude plan (Pro or higher), a free Groq key, a free TikTok developer app, Windows or Mac, and about 100 GB of free disk space. The course walks you through every signup.</p>
@@ -234,7 +234,7 @@
 <script src="stats.js"></script>
 <script>
 // Whop links go here once the products exist; buttons stay "Coming soon" until then.
-const BUY = { a: "", b: "", ab: "", all: "", brain: "", stitch: "", sims: "" };
+const BUY = { a: "", b: "", ab: "", all: "", scout: "", stitch: "", renders: "" };
 for (const el of document.querySelectorAll(".buy")) {
   const url = BUY[el.dataset.product];
   if (url) { el.href = url; el.textContent = "Buy now"; el.removeAttribute("aria-disabled"); }
