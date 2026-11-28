@@ -169,7 +169,7 @@
         <a class="btn buy" data-product="a" aria-disabled="true">Coming soon</a>
       </div>
       <div class="price best">
-        <span class="tag">Most popular</span>
+        <span class="tag">Recommended</span>
         <h3>Build Your Own AI Clipper</h3>
         <div class="amount">£24 <small>one-off</small></div>
         <ul>
@@ -177,6 +177,7 @@
           <li>Clips straight to your TikTok drafts</li>
           <li>Learns from your own views</li>
           <li>Prompt pack, setup walkthrough, daily routine</li>
+          <li>12 upgrade guides: face-tracked layouts, music removal, streams, phone pings and more</li>
         </ul>
         <a class="btn primary buy" data-product="b" aria-disabled="true">Coming soon</a>
       </div>
@@ -204,7 +205,7 @@
       <div class="price best">
         <span class="tag">Recommended</span>
         <h3>Niche Scout</h3><div class="amount">£7</div>
-        <ul><li>The biggest upgrade for your clipper: it studies the top pages in your niche and learns which topics, opening lines, lengths and posting hours win, so your clips improve from day one instead of after weeks of your own posts</li><li>Needs the AI Clipper</li></ul>
+        <ul><li>The biggest upgrade for your clipper: it studies the top pages in your niche and learns which topics, opening lines, lengths and posting hours win, so your clips improve from day one instead of after weeks of your own posts</li><li>Deep mode: the full clip brain, with hot moments and a trained moment scorer</li><li>Needs the AI Clipper</li></ul>
         <a class="btn primary buy" data-product="scout" aria-disabled="true">Coming soon</a>
       </div>
       <div class="price">
@@ -238,8 +239,9 @@
 
 <script src="stats.js"></script>
 <script>
-// Whop links go here once the products exist; buttons stay "Coming soon" until then.
-const BUY = { a: "", b: "", ab: "", all: "", scout: "", stitch: "", renders: "" };
+// Whop product pages; a button stays "Coming soon" while its link is empty.
+const BUY = { a: "https://whop.com/noface-engine-37fa/manual-clipping-9f/", b: "https://whop.com/noface-engine-37fa/build-your-own-ai-clipper/", ab: "https://whop.com/noface-engine-37fa/both-courses-91/",
+  all: "https://whop.com/noface-engine-37fa/everything-f3-64b8/", scout: "https://whop.com/noface-engine-37fa/niche-scout/", stitch: "https://whop.com/noface-engine-37fa/stitch-edits/", renders: "https://whop.com/noface-engine-37fa/rendered-videos/" };
 for (const el of document.querySelectorAll(".buy")) {
   const url = BUY[el.dataset.product];
   if (url) { el.href = url; el.textContent = "Buy now"; el.removeAttribute("aria-disabled"); }
