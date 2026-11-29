@@ -47,6 +47,8 @@
   .ticks li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 9px; height: 5px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
   .phone { width: 260px; aspect-ratio: 9 / 19; border-radius: 34px; border: 8px solid #26272e; background: #000; overflow: hidden; box-shadow: 0 30px 80px rgba(57, 135, 229, .18); }
   .phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .demo { margin: 0; width: 260px; justify-self: center; }
+  .demo figcaption { margin-top: 14px; text-align: center; color: var(--text-muted); font-size: 13px; line-height: 1.45; }
   .panel, .card, .price { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; }
   .panel { padding: 18px; margin-bottom: 16px; }
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
@@ -113,7 +115,10 @@
         <li>One payment. No monthly fee, no minute limits</li>
       </ul>
     </div>
-    <div class="phone" aria-hidden="true"><video src="demo.mp4" autoplay muted loop playsinline></video></div>
+    <figure class="demo">
+      <div class="phone" aria-hidden="true"><video src="demo.mp4" autoplay muted loop playsinline></video></div>
+      <figcaption>Example: a 3D soft body sim made with the <a href="#courses">AI Clipper course + Rendered Videos add-on</a></figcaption>
+    </figure>
   </section>
 
   <section id="results" aria-labelledby="res-h">
