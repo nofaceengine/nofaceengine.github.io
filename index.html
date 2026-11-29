@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoFace Engine · Build your own AI clipper</title>
 <link rel="icon" href="icon.png">
+<script>
+  // Visit tracking: Microsoft Clarity, cookies off in its settings. Jayden's own devices skip it: open the site once
+  // with ?me=1 on that device (?me=0 undoes it); his home IP is also blocked in Clarity.
+  // shortcut: Safari clears this mark after 7 days without a visit, so his phone on mobile data may count once then.
+  (function () {
+    try {
+      if (/[?&]me=1/.test(location.search)) localStorage.setItem("nfe-me", "1");
+      if (/[?&]me=0/.test(location.search)) localStorage.removeItem("nfe-me");
+      if (localStorage.getItem("nfe-me")) return;
+    } catch (e) {}
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "zlfj5p0noy");
+  })();
+</script>
 <meta name="description" content="Build your own AI clipper with Claude Code. Faceless clips straight to your TikTok drafts, up to 50 a day. Live results from our own accounts.">
 <style>
   :root {
