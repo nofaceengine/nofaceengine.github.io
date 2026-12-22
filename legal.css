@@ -6,5 +6,6 @@ h1 { font-size: 32px; margin: 12px 0 4px; }
 h2 { font-size: 18px; margin: 28px 0 6px; }
 p, li { color: #c3c2b7; }
 .date { color: #8f8e86; font-size: 14px; }
-a { color: #86b6ef; }
+a { color: #86b6ef; overflow-wrap: anywhere; }
+footer a { display: inline-block; padding: 10px 0; }
 footer { margin-top: 40px; color: #8f8e86; font-size: 14px; }

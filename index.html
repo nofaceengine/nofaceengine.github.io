@@ -22,16 +22,23 @@
     })(window, document, "clarity", "script", "zlfj5p0noy");
   })();
 </script>
-<meta name="description" content="Build your own AI clipper with Claude Code. Faceless clips straight to your TikTok drafts, up to 50 a day. Live results from our own accounts.">
+<meta name="description" content="Build your own AI clipper with Claude Code. It cuts faceless clips and sends them to your TikTok drafts. Courses from £9, one-off. Live results from our own accounts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nofaceengine.github.io/">
+<meta property="og:title" content="NoFace Engine: build your own AI clipper">
+<meta property="og:description" content="Courses for faceless TikTok clip pages, from £9 one-off. Live view counts from our own accounts.">
+<meta property="og:image" content="https://nofaceengine.github.io/icon.png">
+<meta name="twitter:card" content="summary">
 <style>
   :root {
     color-scheme: dark;
     --page: #0b0c10; --surface-1: #15161b; --surface-2: #1c1d24; --border: #2a2b33; --grid: #2a2b33;
     --text-primary: #f2f1ee; --text-secondary: #c3c3c8; --text-muted: #8e8e96;
-    --series-1: #3987e5; --series-1-fill: rgba(57, 135, 229, .16); --accent: #6ea8ff; --focus: #86b6ef;
+    --series-1: #3987e5; --series-1-fill: rgba(57, 135, 229, .16); --button: #2a6fc9; --accent: #6ea8ff; --focus: #86b6ef;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-padding-top: 64px; }  /* clear of the sticky menu */
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body { margin: 0; background: var(--page); color: var(--text-primary); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color: var(--accent); }
   main, .nav-in { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
@@ -44,7 +51,8 @@
   .nav-in .links a:hover { color: var(--text-primary); }
   .nav-in .links { align-items: center; }
   .nav-in .links a, .brand { white-space: nowrap; }
-  .nav-in .links a.navbtn { color: #fff; background: var(--series-1); padding: 6px 12px; border-radius: 8px; font-weight: 700; }
+  .nav-in .links a, footer a, .card a { display: inline-block; padding-top: 10px; padding-bottom: 10px; }
+  .nav-in .links a.navbtn { color: #fff; background: var(--button); padding: 10px 12px; border-radius: 8px; font-weight: 700; }
   @media (max-width: 640px) { .nav-in .links a.opt { display: none; } .nav-in .links { gap: 14px; } .brand { font-size: 14px; } }
   section { padding: 56px 0 8px; }
   h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -.01em; }
@@ -56,7 +64,7 @@
   @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .phone { margin: 0 auto; } }
   .btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-2); }
-  .btn.primary { background: var(--series-1); border-color: var(--series-1); color: #fff; }
+  .btn.primary { background: var(--button); border-color: var(--button); color: #fff; }
   .btn:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .btn[aria-disabled="true"] { opacity: .6; cursor: default; }
   .ticks { list-style: none; padding: 0; margin: 20px 0 0; color: var(--text-secondary); font-size: 15px; }
@@ -82,7 +90,7 @@
   .strip b { font-size: 20px; font-variant-numeric: tabular-nums; }
   .strip span { color: var(--text-secondary); font-size: 14px; }
   details { margin-top: 14px; }
-  summary { cursor: pointer; color: var(--text-secondary); padding: 6px 0; }
+  summary { cursor: pointer; color: var(--text-secondary); padding: 10px 0; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 8px; }
   .card { padding: 16px; }
   .card a { color: var(--text-primary); font-weight: 700; text-decoration: none; }
@@ -99,11 +107,12 @@
   .prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
   .price { padding: 20px; display: flex; flex-direction: column; }
   .price.best { border-color: var(--series-1); box-shadow: 0 0 0 1px var(--series-1) inset; }
-  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; color: #fff; background: var(--series-1); padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; color: #fff; background: var(--button); padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
   .price h3 { color: var(--text-primary); font-size: 18px; margin: 0 0 4px; }
   .amount { font-size: 36px; font-weight: 800; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
   .amount small { font-size: 14px; color: var(--text-muted); font-weight: 600; }
   .price ul { padding-left: 18px; color: var(--text-secondary); font-size: 14px; margin: 10px 0 16px; flex: 1; }
+  .price .btn { text-align: center; }
   .addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
   .addons .price { padding: 16px; }
   .addons .amount { font-size: 26px; }
@@ -127,10 +136,11 @@
       <p class="lede">Build your own AI clipper with Claude Code. It finds the best moments in long videos, cuts and captions them, and sends them straight to your drafts. You add a sound and press Post.</p>
       <div class="btns"><a class="btn primary" href="#courses">See the courses</a><a class="btn" href="#results">Live results</a></div>
       <ul class="ticks">
-        <li>Up to 50 clips a day sent to your drafts, and unlimited clips saved to post yourself</li>
+        <li>Up to 50 clips a day sent to your drafts: 5 per account, 10 accounts. <a href="#fifty" onclick="document.getElementById('fifty').open = true">What that takes</a></li>
         <li>No face, no voice, no editing</li>
-        <li>One payment. No monthly fee, no minute limits</li>
+        <li>Pay once for the course, from £9. The AI clipper also needs a paid Claude plan, about $20 a month</li>
       </ul>
+      <p class="sub" style="margin-top:16px">Not sure yet? <a href="https://discord.gg/Srn9v2RjJ4">Ask in the free Discord</a>.</p>
     </div>
     <figure class="demo">
       <div class="phone" aria-hidden="true"><video src="demo.mp4?v=softbody2" autoplay muted loop playsinline></video></div>
@@ -145,16 +155,17 @@
       <div class="kpis">
         <div class="kpi"><div class="label">Views</div><div class="value" id="k-views">–</div></div>
         <div class="kpi"><div class="label">Followers</div><div class="value" id="k-follow">–</div></div>
-        <div class="kpi"><div class="label">Est. earnings once monetised</div><div class="value" id="k-rev">–</div></div>
-        <div class="kpi"><div class="label">Days posting</div><div class="value" id="k-days">–</div></div>
+        <div class="kpi"><div class="label">Estimated, not paid</div><div class="value" id="k-rev">–</div></div>
+        <div class="kpi"><div class="label">Days since first post</div><div class="value" id="k-days">–</div></div>
       </div>
+      <p class="sub">The money figure is what these views might earn from TikTok's Creator Rewards. We haven't been paid it<span class="pre10k">: the account needs 10,000 followers first</span>.</p>
       <h3>Total views so far</h3>
       <div class="chart" id="hero-line"></div>
       <h3>Views each day</h3>
       <div class="chart" id="hero-bars"></div>
     </div>
     <div class="panel">
-      <h2 style="font-size:18px">All our accounts together</h2>
+      <h2 style="font-size:18px">Every account we run now</h2>
       <p class="sub" id="all-sub"></p>
       <div class="strip" id="all-strip"></div>
       <details>
@@ -177,11 +188,12 @@
 
   <section id="courses" aria-labelledby="c-h">
     <h2 id="c-h">Courses</h2>
-    <p class="sub">Buy once, keep it. Payments go through Whop.</p>
+    <p class="sub">Buy once, keep it. Payments go through Whop. Full refund within 14 days if you haven't opened it, or if something's broken and we can't fix it: <a href="refunds.html">refund policy</a>.</p>
+    <p class="sub">The AI Clipper needs: a Windows or Mac computer that can stay on while it works, about 100 GB of free space, a paid Claude plan (Pro or higher, about $20 a month), and free Groq, GitHub and TikTok developer accounts. The course walks you through every signup. You can buy on your phone, but you set it up on the computer.</p>
     <div class="prices">
       <div class="price">
         <h3>Manual Clipping</h3>
-        <div class="amount">£9</div>
+        <div class="amount">£9 <small>one-off</small></div>
         <ul>
           <li>Set up faceless clip accounts</li>
           <li>How clipping pays: Creator Rewards and campaigns</li>
@@ -200,24 +212,27 @@
           <li>Learns from your own views</li>
           <li>Prompt pack, setup walkthrough, daily routine</li>
           <li>12 upgrade guides: face-tracked layouts, music removal, streams, phone pings and more</li>
+          <li><b>You also need:</b> a paid Claude plan (about $20 a month) and a Windows or Mac computer</li>
         </ul>
         <a class="btn primary buy" data-product="b" aria-disabled="true">Coming soon</a>
       </div>
       <div class="price">
         <h3>Both courses</h3>
-        <div class="amount">£29</div>
+        <div class="amount">£29 <small>one-off</small></div>
         <ul>
           <li>Manual Clipping + AI Clipper</li>
           <li>Learn what a good clip is, then automate it</li>
+          <li>The AI Clipper needs a paid Claude plan (about $20 a month) and a computer</li>
         </ul>
         <a class="btn buy" data-product="ab" aria-disabled="true">Coming soon</a>
       </div>
       <div class="price">
         <h3>Everything</h3>
-        <div class="amount">£39</div>
+        <div class="amount">£39 <small>one-off</small></div>
         <ul>
           <li>Both courses</li>
           <li>All three add-ons below</li>
+          <li>The AI Clipper needs a paid Claude plan (about $20 a month) and a computer</li>
         </ul>
         <a class="btn buy" data-product="all" aria-disabled="true">Coming soon</a>
       </div>
@@ -226,42 +241,48 @@
     <div class="addons">
       <div class="price best">
         <span class="tag">Recommended</span>
-        <h3>Niche Scout</h3><div class="amount">£7</div>
-        <ul><li>The biggest upgrade for your clipper: it studies the top pages in your niche and learns which topics, opening lines, lengths and posting hours win, so your clips improve from day one instead of after weeks of your own posts</li><li>Deep mode: the full clip brain, with hot moments and a trained moment scorer</li><li>Needs the AI Clipper</li></ul>
+        <h3>Niche Scout</h3><div class="amount">£7 <small>one-off</small></div>
+        <ul><li>Studies the top pages in your niche: which topics, opening lines, lengths and posting hours win. Your clipper has those rules to follow from day one, before you have posts of your own to learn from</li><li>Deep mode builds the full clip brain, with hot moments and a trained moment scorer. Allow a month or more for the scorer</li><li>Needs the AI Clipper</li></ul>
         <a class="btn primary buy" data-product="scout" aria-disabled="true">Coming soon</a>
       </div>
       <div class="price">
-        <h3>Stitch Edits</h3><div class="amount">£7</div>
+        <h3>Stitch Edits</h3><div class="amount">£7 <small>one-off</small></div>
         <ul><li>One sound over many shots, cut on the beat, with captions. Speech-over-footage pages</li><li>Needs the AI Clipper</li></ul>
         <a class="btn buy" data-product="stitch" aria-disabled="true">Coming soon</a>
       </div>
       <div class="price">
-        <h3>Rendered Videos</h3><div class="amount">£7</div>
-        <ul><li>Satisfying physics videos made from nothing, with sound. No footage, no copyright worries</li><li>Works on its own</li></ul>
+        <h3>Rendered Videos</h3><div class="amount">£7 <small>one-off</small></div>
+        <ul><li>Satisfying physics videos made from nothing, with sound. No footage, no copyright worries</li><li>You don't need the AI Clipper, but you do need a paid Claude plan and a computer. The 3D videos also need Blender (free), a graphics card and 1 to 3 hours each to make</li></ul>
         <a class="btn buy" data-product="renders" aria-disabled="true">Coming soon</a>
       </div>
     </div>
     <p class="sub" style="margin-top:16px">Prices are in GBP. Buy here in your browser, not in the Whop iPhone app: the app adds Apple's 30% fee, so it shows higher prices.</p>
-    <p class="sub" style="margin-top:8px">The AI clipper needs a paid Claude plan (Pro or higher), a free Groq key, a free TikTok developer app, Windows or Mac, and about 100 GB of free disk space. The course walks you through every signup.</p>
   </section>
 
   <section id="faq" class="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Questions</h2>
+    <details><summary>Is it free?</summary><p>No. You pay once for a course, from £9. The AI clipper also needs a paid Claude plan, about $20 a month, because Claude picks the moments. The Discord is free to join whether you buy or not.</p></details>
+    <details class="pre10k"><summary>How much have you made?</summary><p>From TikTok's Creator Rewards, nothing yet. It needs 10,000 followers and none of these accounts are there, so the earnings above are estimates, not payouts. The views and followers are real: open any account and check.</p></details>
+    <details><summary>Do I get the same clipper you use?</summary><p>No. Ours is a bigger private version. The course builds you a fresh one that finds, cuts, captions and sends clips to your drafts, and the upgrade guides add the main parts of ours, like face tracking, music removal and posting times.</p></details>
     <details><summary>Do I need to know how to code?</summary><p>No. Claude Code does the setup with you step by step. You paste in your keys, log in to TikTok, and answer questions about your niche.</p></details>
     <details><summary>Does it post for me?</summary><p>No, and that's on purpose. It sends clips to your TikTok drafts. You add a sound, paste the caption and press Post.</p></details>
-    <details><summary>Is the 50 a day real?</summary><p>TikTok lets an app send 5 drafts per account per day, and a developer sandbox holds 10 accounts: 50 a day. Every clip is also saved on your computer, so you can post extra ones by hand.</p></details>
+    <details id="fifty"><summary>Is the 50 a day real?</summary><p>It's the most TikTok allows: 5 drafts per account per day, and a developer sandbox holds 10 accounts. Most people will make fewer. The free Groq key turns about 2 hours of video a day into text, which is around 6 clips if your videos are an hour long. For more than that you need Groq's paid plan, and a bigger Claude plan if you hit its usage limits.</p></details>
     <details><summary>How much will I earn?</summary><p>Nobody can promise that, and you should be wary of anyone who does. The results above show our own views and what they'd earn once monetised. Most clips get modest views and a few take off; the method is to post good clips every day.</p></details>
     <details><summary>Do I have to show my face or use my voice?</summary><p>No. Everything here is faceless: clips, stitch edits and rendered videos.</p></details>
     <details><summary>Can I clip anyone?</summary><p>Only people you're allowed to clip: creators who run clipping campaigns or are happy with clip pages. The course covers how to check.</p></details>
-    <details><summary>Mac or Windows?</summary><p>Both. Any normal computer that can stay on while it works; no graphics card needed.</p></details>
+    <details><summary>Mac or Windows?</summary><p>Both. Any normal computer that can stay on while it works; no graphics card needed for clips. A phone, tablet or Chromebook won't run it.</p></details>
+    <details><summary>Can I get paid in my country?</summary><p>TikTok's Creator Rewards only runs in some countries. You also need to be 18 or over, with 10,000 followers and 100,000 views in the last 30 days. Check Creator Rewards in your TikTok app before you buy, because TikTok changes this. The course is written for TikTok, not YouTube or Instagram.</p></details>
+    <details><summary>Can my account get in trouble?</summary><p>Yes, if a clip breaks TikTok's rules. It can stop an account posting for a few days, and it has done that to us. Pick people who are happy to be clipped, keep to the rules and don't put everything on one account.</p></details>
+    <details><summary>What if I get stuck?</summary><p>Ask in the Discord or message us through Whop. If something in the course is broken and we can't fix it, you get your money back.</p></details>
   </section>
 
   <p class="fine" id="fine"></p>
 </main>
-<footer><div class="nav-in" style="height:auto;display:block">NoFace Engine · <a href="https://discord.gg/Srn9v2RjJ4">Discord</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div></footer>
+<footer><div class="nav-in" style="height:auto;display:block">NoFace Engine · <a href="https://discord.gg/Srn9v2RjJ4">Discord</a> · <a href="refunds.html">Refund Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div></footer>
 
 <script src="stats.js"></script>
 <script>
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".phone video").pause();
 // Whop product pages; a button stays "Coming soon" while its link is empty.
 const BUY = { a: "https://whop.com/noface-engine-37fa/manual-clipping-9f/", b: "https://whop.com/noface-engine-37fa/build-your-own-ai-clipper/", ab: "https://whop.com/noface-engine-37fa/both-courses-91/",
   all: "https://whop.com/noface-engine-37fa/everything-f3-64b8/", scout: "https://whop.com/noface-engine-37fa/niche-scout/", stitch: "https://whop.com/noface-engine-37fa/stitch-edits/", renders: "https://whop.com/noface-engine-37fa/rendered-videos/" };
@@ -276,7 +297,8 @@ const SRC = (() => {
 for (const el of document.querySelectorAll(".buy")) {
   const ch = (CHECKOUT[SRC] || CHECKOUT.direct)[el.dataset.product];
   const url = ch ? `https://whop.com/checkout/${ch}/` : BUY[el.dataset.product];
-  if (url) { el.href = url; el.textContent = "Buy now"; el.removeAttribute("aria-disabled"); }
+  if (url) { el.href = url; el.textContent = "Buy now"; el.removeAttribute("aria-disabled");
+    el.setAttribute("aria-label", "Buy now: " + el.closest(".price").querySelector("h3").textContent); }
 }
 
 (() => {
@@ -343,7 +365,7 @@ for (const el of document.querySelectorAll(".buy")) {
   const hero = accs.find(a => a.handle === S.featured) || accs[0];
   const tiktok = h => "https://www.tiktok.com/@" + encodeURIComponent(h);
   const hd = daysPosting(hero);
-  document.getElementById("lede").innerHTML = `Our best account, <a href="${tiktok(hero.handle)}" target="_blank" rel="noopener">@${hero.handle}</a>: <b>${fmt(last(hero.total_views))} views in its first ${hd} days</b>, run by our own clipper. Updated every day.`;
+  document.getElementById("lede").innerHTML = `Our best account, <a href="${tiktok(hero.handle)}" target="_blank" rel="noopener">@${hero.handle}</a>: <b>${fmt(last(hero.total_views))} views in its first ${hd} days</b>, run by our own, bigger version of the clipper. Updated every day.`;
   document.getElementById("k-views").textContent = fmt(last(hero.total_views));
   document.getElementById("k-follow").textContent = fmt(last(hero.followers));
   document.getElementById("k-rev").textContent = gbp(revOf(hero));
@@ -358,25 +380,27 @@ for (const el of document.querySelectorAll(".buy")) {
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawHero, 150); });
 
   const sum = f => accs.reduce((t, a) => t + f(a), 0), ds = accs.map(daysPosting);
-  document.getElementById("all-sub").textContent = `${accs.length} faceless accounts, posting between ${Math.min(...ds)} and ${Math.max(...ds)} days.`;
+  document.getElementById("all-sub").textContent = `${accs.length} faceless accounts, started between ${Math.min(...ds)} and ${Math.max(...ds)} days ago. Some post clips from our AI clipper, some post rendered videos or photo posts made with other tools. Accounts we've stopped aren't counted.`;
   document.getElementById("all-strip").innerHTML =
     `<div><b>${fmt(sum(a => last(a.total_views)))}</b> <span>views</span></div>` +
     `<div><b>${fmt(sum(a => last(a.followers)))}</b> <span>followers</span></div>` +
-    `<div><b>${gbp(sum(revOf))}</b> <span>est. earnings once monetised</span></div>`;
+    `<div><b>${gbp(sum(revOf))}</b> <span>est. earnings, not paid</span></div>`;
   const cards = document.getElementById("cards");
   for (const a of accs) {
     const card = document.createElement("article"); card.className = "card";
     const link = document.createElement("a"); link.href = tiktok(a.handle); link.target = "_blank"; link.rel = "noopener"; link.textContent = "@" + a.handle; card.appendChild(link);
-    const dd = document.createElement("span"); dd.className = "days"; dd.textContent = `${daysPosting(a)} days posting`; card.appendChild(dd);
+    const dd = document.createElement("span"); dd.className = "days"; dd.textContent = `${daysPosting(a)} days old`; card.appendChild(dd);
     const st = document.createElement("div"); st.className = "stats";
-    st.innerHTML = `<div><b>${fmt(last(a.total_views))}</b>views</div><div><b>${fmt(last(a.followers))}</b>followers</div><div><b>${gbp(revOf(a))}</b>est. earnings</div>`;
+    st.innerHTML = `<div><b>${fmt(last(a.total_views))}</b>views</div><div><b>${fmt(last(a.followers))}</b>followers</div><div><b>${gbp(revOf(a))}</b>est., not paid</div>`;
     card.appendChild(st);
     const box = document.createElement("div"); box.className = "chart"; card.appendChild(box);
     cards.appendChild(card);
     barChart(box, a.daily_views, "@" + a.handle);
   }
+  // "needs 10,000 followers first" lines go by themselves once any account gets there
+  if (accs.some(a => last(a.followers) >= 1e4)) document.querySelectorAll(".pre10k").forEach(e => e.remove());
   document.getElementById("fine").textContent =
-    "Estimated earnings are not money we have been paid. They are each account's views on videos over 1 minute, multiplied by an estimated TikTok Creator Rewards rate for its niche (about £0.50 to £0.80 per 1,000 views). Creator Rewards needs an account to meet TikTok's thresholds before it pays, so these show what the same views would earn once an account is monetised. Results vary and nothing here is a promise of income. Last updated " +
+    "Estimated earnings are not money we have been paid. We take each account's views on videos over 1 minute, keep only the share TikTok is likely to pay for (new viewers from the For You page who watch past 5 seconds), and multiply by a rate we've estimated for its niche (£0.50 to £0.80 per 1,000 views). TikTok doesn't publish its rates. An account has to meet Creator Rewards' rules before it pays anything. Results vary and nothing here is a promise of income. Last updated " +
     today.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + ".";
 })();
 </script>
