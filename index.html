@@ -144,7 +144,7 @@
     </div>
     <figure class="demo">
       <div class="phone" aria-hidden="true"><video src="demo.mp4?v=softbody2" autoplay muted loop playsinline></video></div>
-      <figcaption>Example: a 3D soft body sim made with the <a href="#courses">AI Clipper course + Rendered Videos add-on</a></figcaption>
+      <figcaption>Example: a 3D soft body sim made with the <a href="#courses">Rendered Videos add-on</a></figcaption>
     </figure>
   </section>
 
@@ -380,7 +380,7 @@ for (const el of document.querySelectorAll(".buy")) {
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawHero, 150); });
 
   const sum = f => accs.reduce((t, a) => t + f(a), 0), ds = accs.map(daysPosting);
-  document.getElementById("all-sub").textContent = `${accs.length} faceless accounts, started between ${Math.min(...ds)} and ${Math.max(...ds)} days ago. Some post clips from our AI clipper, some post rendered videos or photo posts made with other tools. Accounts we've stopped aren't counted.`;
+  document.getElementById("all-sub").textContent = `${accs.length} faceless accounts, started between ${Math.min(...ds)} and ${Math.max(...ds)} days ago. Some post clips from our own, bigger clipper, some post rendered videos or photo posts made with other tools. Accounts we've stopped aren't counted.`;
   document.getElementById("all-strip").innerHTML =
     `<div><b>${fmt(sum(a => last(a.total_views)))}</b> <span>views</span></div>` +
     `<div><b>${fmt(sum(a => last(a.followers)))}</b> <span>followers</span></div>` +
