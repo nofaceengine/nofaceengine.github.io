@@ -65,6 +65,20 @@
     document.querySelectorAll('section[id]').forEach(function (s) { var h = s.querySelector('h1, h2, h3'); if (h) see.observe(h); });
   }
 
+  // "What's stopping you?": hidden until this can count the answer; one tap, then it says thanks
+  if (!off()) document.querySelectorAll('[data-why]').forEach(function (w) {
+    w.hidden = false;
+    w.addEventListener('click', function (e) {
+      var b = e.target.closest('button, a');
+      if (!b) return;
+      add('because: ' + b.textContent.trim().slice(0, 80));
+      var p = w.querySelector('p');
+      p.textContent = 'Thanks, that helps.';
+      p.tabIndex = -1;
+      setTimeout(function () { w.replaceChildren(p); if (b.localName === 'button') p.focus({ preventScroll: true }); });  // after a link has been followed
+    });
+  });
+
   function place(el) {
     var s = el.closest('section, header, footer'), c = el.closest('[class]');
     return (s ? s.id || s.localName : 'page') + (c && c !== s ? ' ' + c.getAttribute('class').split(' ')[0] : '');
@@ -72,6 +86,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]'), b = e.target.closest('[data-count]');
     if (b) return add(b.dataset.count);
+    if (e.target.closest('[data-why]')) return;
     if (!a) {
       if (!e.target.closest('button, summary, input, select, textarea, label, video, dialog, [role=button]')) add('nothing: ' + place(e.target));
       return;

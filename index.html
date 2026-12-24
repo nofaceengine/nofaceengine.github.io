@@ -5,23 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoFace Engine · Build your own AI clipper</title>
 <link rel="icon" href="icon.png">
-<script src="count.js?v=2" data-site="noface" data-to="https://script.google.com/macros/s/AKfycbxm_C9TmXxXqD6EtUSQIINY2MALYKzem5iovVjBdVF9ugoUb7SJWxtlXsR7Nf552J2xlQ/exec" defer></script>
+<script src="count.js?v=4" data-site="noface" data-to="https://script.google.com/macros/s/AKfycbxm_C9TmXxXqD6EtUSQIINY2MALYKzem5iovVjBdVF9ugoUb7SJWxtlXsR7Nf552J2xlQ/exec" defer></script>
 <script>
-  // Visit tracking: Microsoft Clarity, cookies off in its settings. Jayden's own devices skip it: open the site once
-  // with ?me=1 on that device (?me=0 undoes it); his home IP is also blocked in Clarity.
-  // shortcut: Safari clears this mark after 7 days without a visit, so his phone on mobile data may count once then.
-  (function () {
-    try {
-      if (/[?&]me=1/.test(location.search)) localStorage.setItem("nfe-me", "1");
-      if (/[?&]me=0/.test(location.search)) localStorage.removeItem("nfe-me");
-      if (localStorage.getItem("nfe-me")) { localStorage.setItem("count-off", "1"); return; }  // count.js skips it too
-    } catch (e) {}
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, "clarity", "script", "zlfj5p0noy");
-  })();
+  // A device marked with ?me=1 before 24 Dec 2026 carries an older mark: hand it to count.js.
+  try { if (localStorage.getItem("nfe-me")) { localStorage.setItem("count-off", "1"); localStorage.removeItem("nfe-me"); } } catch (e) {}
 </script>
 <meta name="description" content="Build your own AI clipper with Claude Code. It cuts faceless clips and sends them to your TikTok drafts. Courses from £9, one-off. Live results from our own accounts.">
 <meta property="og:type" content="website">
@@ -114,6 +101,11 @@
   .amount small { font-size: 14px; color: var(--text-muted); font-weight: 600; }
   .price ul { padding-left: 18px; color: var(--text-secondary); font-size: 14px; margin: 10px 0 16px; flex: 1; }
   .price .btn { text-align: center; }
+  .why { margin-top: 22px; min-height: 86px; }  /* keeps its height when the buttons go, so a second tap lands on nothing */
+  @media (max-width: 480px) { .why { min-height: 138px; } }
+  .why p { margin: 0 0 8px; color: var(--text-secondary); }
+  .why button, .why a { font: inherit; font-size: 14px; display: inline-flex; align-items: center; min-height: 44px; margin: 0 6px 8px 0; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text-primary); text-decoration: none; cursor: pointer; }
+  .why button:hover, .why a:hover { border-color: var(--text-muted); }
   .addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
   .addons .price { padding: 16px; }
   .addons .amount { font-size: 26px; }
@@ -238,6 +230,13 @@
         </ul>
         <a class="btn buy" data-product="all" aria-disabled="true">Coming soon</a>
       </div>
+    </div>
+    <div class="why" data-why hidden>
+      <p>Not ready? What's stopping you?</p>
+      <button type="button">The price</button>
+      <button type="button">Not sure it works</button>
+      <a href="https://discord.gg/Srn9v2RjJ4">I have a question</a>
+      <button type="button">Just looking</button>
     </div>
     <h3 style="margin-top:28px">Add-ons</h3>
     <div class="addons">
