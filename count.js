@@ -73,7 +73,7 @@
       if (!b) return;
       add('because: ' + b.textContent.trim().slice(0, 80));
       var p = w.querySelector('p');
-      p.textContent = 'Thanks, that helps.';
+      p.textContent = 'Thanks, that helps.' + (b.protocol === 'mailto:' ? ' The address is ' + decodeURIComponent(b.pathname) + ', if your email app didn\'t open.' : '');
       p.tabIndex = -1;
       setTimeout(function () { w.replaceChildren(p); if (b.localName === 'button') p.focus({ preventScroll: true }); });  // after a link has been followed
     });
