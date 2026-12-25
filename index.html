@@ -109,6 +109,17 @@
   .addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
   .addons .price { padding: 16px; }
   .addons .amount { font-size: 26px; }
+  #clipper { padding: 28px 0 0; }
+  .clipper { background: var(--surface-1); border: 1px solid var(--series-1); border-radius: 16px; overflow: hidden; }
+  .clipper img { display: block; width: 100%; height: clamp(110px, 20vw, 200px); object-fit: cover; object-position: 50% 100%; }
+  .clipper img[hidden] { display: none; }
+  .clipper-in { display: grid; grid-template-columns: 1.7fr 1fr; gap: 12px 40px; padding: 24px; align-items: center; }
+  .clipper-in p { margin: 0 0 10px; color: var(--text-secondary); }
+  .clipper-in .sub { color: var(--text-muted); margin: 0; }
+  .clipper-in .needs { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 12px; }
+  .clipper h2 { line-height: 1.15; font-size: clamp(24px, 3vw, 30px); margin-bottom: 10px; }
+  .clipper-in .btn { display: block; text-align: center; margin: 14px 0 10px; }
+  @media (max-width: 760px) { .clipper-in { grid-template-columns: 1fr; padding: 18px; } }
   .faq details { border-bottom: 1px solid var(--border); margin: 0; padding: 8px 0; }
   .faq summary { color: var(--text-primary); font-weight: 600; }
   .faq p { color: var(--text-secondary); margin: 6px 0 10px; }
@@ -123,6 +134,25 @@
 </div></nav>
 
 <main id="top">
+  <section id="clipper" aria-labelledby="cl-h" hidden>
+    <div class="clipper">
+      <img src="clipper.webp" width="1440" height="393" alt="">
+      <div class="clipper-in">
+        <div>
+          <h2 id="cl-h">NoFace Clipper, the ready-made version</h2>
+          <p>Pick the channels, say yes or no to the clips on your phone, and they go to your TikTok drafts. No Claude plan, no coding, no monthly fee. For Windows PCs.</p>
+        </div>
+        <div>
+          <div class="amount"><span id="cl-price"></span> <small>one payment</small></div>
+          <p id="cl-when"></p>
+          <a class="btn primary" id="cl-join" data-count="app: join the list" aria-label="Join the list: NoFace Clipper">Join the list</a>
+          <p class="sub">Your card isn't charged when you join. Your bank may show the payment as pending, and we only take it when your copy is ready to download. Tell us before then and you're off the list. 12 months of updates, two PCs. <a href="refunds.html">Refund policy</a></p>
+        </div>
+        <p class="sub needs">You need a PC with 64-bit Windows 10 or 11 and 12 GB free that can stay on, and a free Groq key, which covers about 2 hours of video a day. For clips to reach your drafts by themselves you also make your own free TikTok developer app, or you can share them yourself. To use it on your phone away from home, or get alerts there, add the free Tailscale app to both. YouTube sometimes refuses downloads from a PC that downloads a lot: the app tells you and tries again. For now we can only sell it in the UK, US, Canada, Australia and New Zealand. It's separate from the courses below, so Everything doesn't include it.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="hero">
     <div>
       <h1>Clips land in your TikTok drafts while you sleep</h1>
@@ -263,15 +293,16 @@
   <section id="faq" class="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Questions</h2>
     <details><summary>Does it post for me?</summary><p>No, and that's on purpose. It sends clips to your TikTok drafts. You add a sound, paste the caption and press Post.</p></details>
+    <details><summary>NoFace Clipper or the AI Clipper course?</summary><p>NoFace Clipper is a finished app: you install it and pick your channels. It needs a Windows PC and a free Groq key, but no Claude plan. With the AI Clipper course, Claude Code builds you a clipper of your own that you can change however you like. It works on a Mac too, and it needs a paid Claude plan. You don't need both.</p></details>
     <details><summary>Do I need to know how to code?</summary><p>No. Claude Code does the setup with you step by step. You paste in your keys, log in to TikTok, and answer questions about your niche.</p></details>
     <details><summary>How much will I earn?</summary><p>Nobody can promise that, and you should be wary of anyone who does. The results above show our own views and what they'd earn once monetised. Most clips get modest views and a few take off; the method is to post good clips every day.</p></details>
     <details><summary>Is it free?</summary><p>No. The AI Clipper course is £24 once, and Manual Clipping is £9. The AI Clipper also needs a paid Claude plan, about $20 a month, because Claude picks the moments. The Discord is free to join whether you buy or not.</p></details>
     <details class="pre10k"><summary>How much have you made?</summary><p>From TikTok's Creator Rewards, nothing yet. It needs 10,000 followers and none of these accounts are there, so the earnings above are estimates, not payouts. The views and followers are real: open any account and check.</p></details>
-    <details><summary>Do I get the same clipper you use?</summary><p>No. Ours is a bigger private version, and it makes our debate clips. Our other accounts, like the sims and photo posts, are made with separate tools. The course builds you a fresh one that finds, cuts, captions and sends clips to your drafts, and the upgrade guides add the main parts of ours, like face tracking, music removal and posting times.</p></details>
+    <details><summary>Do I get the same clipper you use?</summary><p>No, not with the course and not with NoFace Clipper. Ours is a bigger private version, and it makes our debate clips. Our other accounts, like the sims and photo posts, are made with separate tools. The course builds you a fresh one that finds, cuts, captions and sends clips to your drafts, and the upgrade guides add the main parts of ours, like face tracking, music removal and posting times.</p></details>
     <details id="fifty"><summary>Is the 50 a day real?</summary><p>It's the most TikTok allows: 5 drafts per account per day, and a developer sandbox holds 10 accounts. Most people will make fewer. The free Groq key turns about 2 hours of video a day into text, which is around 6 clips if your videos are an hour long. For more than that you need Groq's paid plan, and a bigger Claude plan if you hit its usage limits.</p></details>
     <details><summary>Do I have to show my face or use my voice?</summary><p>No. Everything here is faceless: clips, stitch edits and rendered videos.</p></details>
     <details><summary>Can I clip anyone?</summary><p>Only people you're allowed to clip: creators who run clipping campaigns or are happy with clip pages. The course covers how to check.</p></details>
-    <details><summary>Mac or Windows?</summary><p>Both. Any normal computer that can stay on while it works; no graphics card needed for clips. A phone, tablet or Chromebook won't run it.</p></details>
+    <details><summary>Mac or Windows?</summary><p>The courses work on both: any normal computer that can stay on while it works, with no graphics card needed for clips. NoFace Clipper, the ready-made app, only runs on Windows 10 and 11. A phone, tablet or Chromebook won't run either.</p></details>
     <details><summary>Can I get paid in my country?</summary><p>TikTok's Creator Rewards only runs in some countries. You also need to be 18 or over, with 10,000 followers and 100,000 views in the last 30 days. Check Creator Rewards in your TikTok app before you buy, because TikTok changes this. The course is written for TikTok, not YouTube or Instagram.</p></details>
     <details><summary>Can my account get in trouble?</summary><p>Yes, if a clip breaks TikTok's rules. It can stop an account posting for a few days, and it has done that to us. Pick people who are happy to be clipped, keep to the rules and don't put everything on one account.</p></details>
     <details><summary>What if I get stuck?</summary><p>Ask in the Discord or message us through Whop. If something in the course is broken and we can't fix it, you get your money back.</p></details>
@@ -295,6 +326,23 @@ const SRC = (() => {
   try { if (q) sessionStorage.setItem("src", q); return sessionStorage.getItem("src") || (/tiktok/.test(r) ? "tiktok" : /discord/.test(r) ? "discord" : "direct"); }
   catch { return q || "direct"; }
 })();
+// NoFace Clipper's list: the price here changes by itself, also on a page left open, as it does on the page that takes the card.
+// No link, no section. On 1 February it hides itself: these words are for a list, so write the ones for a finished app before then.
+const JOIN = "";
+const CLIPPER = [
+  { until: "2026-12-27T00:00:00Z", price: "£39", when: "if you join by 23:59 UK time on 26 December. £49 from 27 December. £79 from 1 February." },
+  { until: "2027-02-01T00:00:00Z", price: "£49", when: "if you join by 23:59 UK time on 31 January. £79 from 1 February." },
+];
+const showClipper = (link = JOIN) => {
+  const now = CLIPPER.find(p => Date.now() < Date.parse(p.until));
+  document.getElementById("clipper").hidden = !(link && now);
+  if (!(link && now)) return;
+  document.getElementById("cl-price").textContent = now.price;
+  document.getElementById("cl-when").textContent = now.when;
+  document.getElementById("cl-join").href = `${link}?src=${encodeURIComponent(SRC)}`;
+  document.querySelector(".clipper img").hidden = now !== CLIPPER[0];  // the Christmas picture goes with the Christmas price
+};
+showClipper(); setInterval(() => showClipper(), 15000);
 for (const el of document.querySelectorAll(".buy")) {
   const ch = (CHECKOUT[SRC] || CHECKOUT.direct)[el.dataset.product];
   const url = ch ? `https://whop.com/checkout/${ch}/` : BUY[el.dataset.product];
