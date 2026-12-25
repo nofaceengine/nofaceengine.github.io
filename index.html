@@ -146,9 +146,9 @@
           <div class="amount"><span id="cl-price"></span> <small>one payment</small></div>
           <p id="cl-when"></p>
           <a class="btn primary" id="cl-buy" data-count="app: get it">Get NoFace Clipper</a>
-          <p class="sub">Pay once and download it straight away. 12 months of updates, two PCs. If it won't run on your PC and we can't fix it, you get a full refund. <a href="refunds.html">Refund policy</a></p>
+          <p class="sub">You download it as soon as you've paid. 12 months of updates, two PCs. If it won't run on your PC and we can't fix it, you get a full refund. <a href="refunds.html">Refund policy</a></p>
         </div>
-        <p class="sub needs">You need a PC that can stay on and a free Groq key, which covers about 2 hours of video a day. For clips to reach your drafts by themselves you also make your own free TikTok developer app, or you can share them yourself. To use it on your phone away from home, or get alerts there, add the free Tailscale app to both. YouTube sometimes refuses downloads from a PC that downloads a lot: the app tells you and tries again. It's separate from the courses below, so Everything doesn't include it.</p>
+        <p class="sub needs">You need a PC that can stay on and a free Groq key, which covers about 2 hours of video a day. It's made for videos in English. For clips to reach your drafts by themselves you also make your own free TikTok developer app, or you can share them yourself. To use it on your phone away from home, or get alerts there, add the free Tailscale app to both. YouTube sometimes refuses downloads from a PC that downloads a lot: the app tells you and tries again. The app is new, so Windows warns about it the first time: press More info, then Run anyway. It's separate from the courses below, so Everything doesn't include it.</p>
       </div>
     </div>
   </section>
@@ -328,7 +328,7 @@ const SRC = (() => {
 })();
 // NoFace Clipper: the price here changes by itself, also on a page left open, as it does on the page that takes the card.
 // No link, no section.
-const CLIPPER_BUY = "";
+const CLIPPER_BUY = "https://noface-clipper.clipper-server.workers.dev/buy?src=site";
 const CLIPPER = [
   { until: "2026-12-27T00:00:00Z", price: "£39", when: "if you buy by 23:59 UK time on 26 December. £49 from 27 December. £79 from 1 February." },
   { until: "2027-02-01T00:00:00Z", price: "£49", when: "if you buy by 23:59 UK time on 31 January. £79 from 1 February." },
@@ -340,7 +340,7 @@ const showClipper = (link = CLIPPER_BUY) => {
   if (!link) return;
   document.getElementById("cl-price").textContent = now.price;
   document.getElementById("cl-when").textContent = now.when;
-  document.getElementById("cl-buy").href = `${link}?src=${encodeURIComponent(SRC)}`;
+  document.getElementById("cl-buy").href = link;
   document.querySelector(".clipper img").hidden = now !== CLIPPER[0];  // the Christmas picture goes with the Christmas price
 };
 showClipper(); setInterval(() => showClipper(), 15000);
