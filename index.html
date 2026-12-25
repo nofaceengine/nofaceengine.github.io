@@ -145,8 +145,8 @@
         <div>
           <div class="amount"><span id="cl-price"></span> <small>one payment</small></div>
           <p id="cl-when"></p>
-          <a class="btn primary" id="cl-join" data-count="app: join the list" aria-label="Join the list: NoFace Clipper">Join the list</a>
-          <p class="sub">Your card isn't charged when you join. Your bank may show the payment as pending, and we only take it when your copy is ready to download. Tell us before then and you're off the list. 12 months of updates, two PCs. <a href="refunds.html">Refund policy</a></p>
+          <a class="btn primary" id="cl-buy" data-count="app: get it">Get NoFace Clipper</a>
+          <p class="sub">Pay once and download it straight away. 12 months of updates, two PCs. If it won't run on your PC and we can't fix it, you get a full refund. <a href="refunds.html">Refund policy</a></p>
         </div>
         <p class="sub needs">You need a PC that can stay on and a free Groq key, which covers about 2 hours of video a day. For clips to reach your drafts by themselves you also make your own free TikTok developer app, or you can share them yourself. To use it on your phone away from home, or get alerts there, add the free Tailscale app to both. YouTube sometimes refuses downloads from a PC that downloads a lot: the app tells you and tries again. It's separate from the courses below, so Everything doesn't include it.</p>
       </div>
@@ -326,20 +326,21 @@ const SRC = (() => {
   try { if (q) sessionStorage.setItem("src", q); return sessionStorage.getItem("src") || (/tiktok/.test(r) ? "tiktok" : /discord/.test(r) ? "discord" : "direct"); }
   catch { return q || "direct"; }
 })();
-// NoFace Clipper's list: the price here changes by itself, also on a page left open, as it does on the page that takes the card.
-// No link, no section. On 1 February it hides itself: these words are for a list, so write the ones for a finished app before then.
-const JOIN = "";
+// NoFace Clipper: the price here changes by itself, also on a page left open, as it does on the page that takes the card.
+// No link, no section.
+const CLIPPER_BUY = "";
 const CLIPPER = [
-  { until: "2026-12-27T00:00:00Z", price: "£39", when: "if you join by 23:59 UK time on 26 December. £49 from 27 December. £79 from 1 February." },
-  { until: "2027-02-01T00:00:00Z", price: "£49", when: "if you join by 23:59 UK time on 31 January. £79 from 1 February." },
+  { until: "2026-12-27T00:00:00Z", price: "£39", when: "if you buy by 23:59 UK time on 26 December. £49 from 27 December. £79 from 1 February." },
+  { until: "2027-02-01T00:00:00Z", price: "£49", when: "if you buy by 23:59 UK time on 31 January. £79 from 1 February." },
+  { until: "9999-01-01T00:00:00Z", price: "£79", when: "" },
 ];
-const showClipper = (link = JOIN) => {
+const showClipper = (link = CLIPPER_BUY) => {
   const now = CLIPPER.find(p => Date.now() < Date.parse(p.until));
-  document.getElementById("clipper").hidden = !(link && now);
-  if (!(link && now)) return;
+  document.getElementById("clipper").hidden = !link;
+  if (!link) return;
   document.getElementById("cl-price").textContent = now.price;
   document.getElementById("cl-when").textContent = now.when;
-  document.getElementById("cl-join").href = `${link}?src=${encodeURIComponent(SRC)}`;
+  document.getElementById("cl-buy").href = `${link}?src=${encodeURIComponent(SRC)}`;
   document.querySelector(".clipper img").hidden = now !== CLIPPER[0];  // the Christmas picture goes with the Christmas price
 };
 showClipper(); setInterval(() => showClipper(), 15000);
